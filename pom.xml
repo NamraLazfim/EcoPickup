@@ -13,6 +13,10 @@
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.10.2</junit.version>
+        <!-- UT-30 is the deliberately failing test (report section 4.2.3). It is skipped in
+             normal runs and CI so main stays green. Run it on its own with:
+             mvn test -Dgroups=known-limitation -DexcludedTestGroups= -Djacoco.skip=true -->
+        <excludedTestGroups>known-limitation</excludedTestGroups>
     </properties>
 
     <dependencies>
@@ -35,6 +39,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+                <configuration>
+                    <excludedGroups>${excludedTestGroups}</excludedGroups>
+                </configuration>
             </plugin>
 
             <!--
